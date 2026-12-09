@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101815" />
+    <title>Lichtschwarm · Interaktive Waldinstallation</title>
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="scene"
+        aria-label="Animierter Glühwürmchenschwarm in einer Waldlichtung"
+      ></canvas>
+      <header class="chrome">
+        <div class="brand">
+          <svg viewBox="0 0 42 42" aria-hidden="true">
+            <g fill="#e1ed95">
+              <circle cx="21" cy="21" r="3" />
+              <circle cx="10" cy="15" r="2" />
+              <circle cx="28" cy="9" r="2" />
+              <circle cx="32" cy="25" r="2" />
+              <circle cx="15" cy="32" r="1.7" />
+            </g>
+            <g stroke="#d7e78f" fill="none" opacity=".7">
+              <ellipse
+                cx="21"
+                cy="21"
+                rx="17"
+                ry="7"
+                transform="rotate(-42 21 21)"
+              />
+              <ellipse
+                cx="21"
+                cy="21"
+                rx="16"
+                ry="6"
+                transform="rotate(58 21 21)"
+              />
+            </g></svg
+          ><span>Lichtschwarm</span>
+        </div>
+        <nav aria-label="Ansicht">
+          <button id="present" title="Präsentation (P)">Präsentation</button
+          ><button id="full" title="Vollbild (F)" aria-label="Vollbild">
+            ⛶
+          </button>
+        </nav>
+      </header>
+      <aside id="panel" class="chrome" aria-label="Simulationsparameter" hidden>
+        <div class="panel-head">
+          <h2>Steuerung</h2>
+          <button id="close" aria-label="Steuerung schließen">×</button>
+        </div>
+        <div class="panel-scroll">
+          <div id="groups"></div>
+          <details>
+            <summary>Variationen &amp; Dateien</summary>
+            <div class="tools">
+              <label for="seed">Zufallsseed</label
+              ><input
+                id="seed"
+                type="number"
+                step="1"
+                min="0"
+                max="4294967295"
+              /><button id="restart">Mit diesem Seed starten</button
+              ><button id="variation">Neue Variation</button>
+              <button id="save">Preset speichern</button
+              ><button id="rename">Preset umbenennen</button
+              ><button id="remove">Preset löschen</button
+              ><button id="export">JSON exportieren</button
+              ><button id="import">JSON importieren</button
+              ><input
+                id="file"
+                type="file"
+                accept=".json,application/json"
+                hidden
+              /><button id="reset">Standardwerte wiederherstellen</button>
+            </div>
+          </details>
+        </div>
+      </aside>
+      <div id="debug" class="chrome" hidden></div>
+      <div id="message" role="status" hidden></div>
+      <footer class="chrome">
+        <div class="caption">
+          <div class="state">
+            <i></i><span id="status">Simulation läuft</span>
+          </div>
+          <h1 id="current">Balance</h1>
+        </div>
+        <div class="dock">
+          <div class="playback">
+            <button
+              id="pause"
+              aria-label="Simulation pausieren"
+              title="Pause (Leertaste)"
+            >
+              <span>Ⅱ</span>
+            </button>
+            <div class="picker">
+              <label for="preset">Preset</label
+              ><select id="preset"></select>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="shot" title="Szene als PNG speichern">Screenshot</button
+            ><button id="controls" aria-controls="panel" aria-expanded="false">
+              ☷ &nbsp; Steuerung
+            </button>
+          </div>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
